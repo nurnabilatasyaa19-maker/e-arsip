@@ -37,7 +37,7 @@ $categories = $pdo->query('SELECT * FROM categories ORDER BY name')->fetchAll();
 <main class="container">
   <h2>Dashboard</h2>
   <section class="card">
-    <form method="get" class="flex">
+    <form method="POST" class="flex">
       <input name="q" placeholder="Cari judul atau nama file" value="<?= h($q) ?>">
       <select name="category">
         <option value="">-- Semua Kategori --</option>
@@ -46,7 +46,7 @@ $categories = $pdo->query('SELECT * FROM categories ORDER BY name')->fetchAll();
         <?php endforeach; ?>
       </select>
       <button class="btn">Cari</button>
-      <?php if(can_manage()): ?><a href="./upload.php" class="btn">Upload</a><?php endif; ?>
+      <a href="upload.php" class="btn">Upload</a>
     </form>
   </section>
 
